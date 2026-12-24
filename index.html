@@ -23,17 +23,66 @@
     }
     </script>
     <style>
-        body { max-width: 40rem; margin: 4rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; line-height: 1.6; background: #111; color: #eee; }
-        a { color: #7cc4ff; }
+        *{box-sizing:border-box}
+        body{margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:1.25rem;background:#14120f;color:#f3ead7;font-family:ui-monospace,"Courier New",monospace;line-height:1.5}
+        main{width:100%;max-width:26rem}
+        h1{margin:0;font-size:clamp(3rem,17vw,4.6rem);line-height:.92;text-transform:uppercase;letter-spacing:-.04em;color:#ffb000;text-shadow:4px 4px 0 #7a2e12}
+        .aka{margin:1.25rem 0 2rem}
+        .box{border:3px solid #f3ead7;box-shadow:6px 6px 0 #000;padding:.5rem;background:#1d1a15}
+        h2{margin:.25rem .6rem .5rem;font-size:.85rem;font-weight:400;color:#a99f8b;text-transform:uppercase;letter-spacing:.2em}
+        ul{margin:0;padding:0;list-style:none}
+        a{display:flex;justify-content:space-between;gap:1rem;padding:.8rem .6rem;color:inherit;text-decoration:none;font-size:1.05rem;font-weight:700}
+        a::before{content:"\25B6";visibility:hidden}
+        a span:first-of-type{margin-right:auto}
+        a span:last-child{font-weight:400;opacity:.65}
+        a:hover,a:focus-visible,a:active{background:#ffb000;color:#14120f;outline:none}
+        a:hover::before,a:focus-visible::before,a:active::before{visibility:visible}
+        li:first-child a:not(:focus-visible)::before{visibility:visible}
+        footer{margin-top:1.75rem;font-size:.8rem;color:#a99f8b}
+        /* intro */
+        :root{--d:1.2s}
+        .skip{--d:0s}
+        #intro{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;background:#14120f;animation:wipe .45s ease 1.15s forwards}
+        .skip #intro{display:none}
+        .logo{display:flex;font-size:1.7rem;letter-spacing:.08em;font-weight:700;color:#ffb000;text-shadow:2px 2px 0 #7a2e12}
+        .logo i{font-style:normal;opacity:0;animation:slam .4s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.05s + .1s)}
+        .bar{width:9rem;height:3px;background:#2e2a22}
+        .bar b{display:block;height:100%;background:#ffb000;transform-origin:left;transform:scaleX(0);animation:load .9s cubic-bezier(.4,0,.2,1) .15s forwards}
+        h1,.aka,.box,footer{animation:rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+        .aka{animation-delay:calc(var(--d) + .15s)}
+        .box{animation-delay:calc(var(--d) + .3s)}
+        footer{animation-delay:calc(var(--d) + .5s)}
+        li:first-child a::before{animation:blink 1s steps(2,start) infinite}
+        a{transition:transform .15s,background .15s}
+        a:hover,a:active{transform:translateX(6px)}
+        @keyframes slam{from{opacity:0;transform:translateY(.5em)}to{opacity:1;transform:none}}
+        @keyframes load{to{transform:scaleX(1)}}
+        @keyframes wipe{to{opacity:0;visibility:hidden}}
+        @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+        @keyframes blink{to{opacity:0}}
+        @media (prefers-reduced-motion:reduce){#intro{display:none}*,*::before{animation:none!important;transition:none!important}}
     </style>
 </head>
 <body>
-    <h1>Unmukh Rakesh Raje</h1>
-    <p>I'm Unmukh Raje, also known online as <strong>Havoczt</strong> and <strong>HACOV</strong>. Developer and hardware builder.</p>
-    <h2>Find me</h2>
-    <ul>
-        <li><a href="https://github.com/Havoczt" rel="me">GitHub: Havoczt</a></li>
-        <li><a href="https://havoc-zt.itch.io" rel="me">itch.io: havoc_zt</a></li>
-    </ul>
+    <div id="intro" aria-hidden="true"><div class="logo"><i style="--i:0">H</i><i style="--i:1">A</i><i style="--i:2">V</i><i style="--i:3">O</i><i style="--i:4">C</i><i style="--i:5">Z</i><i style="--i:6">T</i></div><div class="bar"><b></b></div></div>
+    <script>
+        try {
+            if (sessionStorage.getItem('seen')) document.documentElement.className = 'skip';
+            sessionStorage.setItem('seen', '1');
+        } catch (e) {}
+        document.getElementById('intro').onclick = function () { document.documentElement.className = 'skip'; };
+    </script>
+    <main>
+        <h1>Unmukh<br>Rakesh<br>Raje</h1>
+        <p class="aka">I'm Unmukh Raje, also known as <strong>Havoczt</strong> and <strong>HACOV</strong>.<br>Developer and hardware builder.</p>
+        <nav class="box">
+            <h2>Select</h2>
+            <ul>
+                <li><a href="https://github.com/Havoczt" rel="me"><span>GitHub</span><span>Havoczt</span></a></li>
+                <li><a href="https://havoc-zt.itch.io" rel="me"><span>itch.io</span><span>havoc_zt</span></a></li>
+            </ul>
+        </nav>
+        <footer>Into game programming and hardware tinkering.</footer>
+    </main>
 </body>
 </html>
